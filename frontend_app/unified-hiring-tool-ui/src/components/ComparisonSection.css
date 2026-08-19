@@ -1,0 +1,233 @@
+.comparison-container {
+  background-color: #f9fafe;
+  padding: 2rem;
+  border-radius: 16px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+  font-family: 'Segoe UI', sans-serif;
+  color: #333;
+  transition: all 0.3s ease-in-out;
+}
+
+.section-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  color: #1e2a38;
+  margin-bottom: 1.5rem;
+  text-align: center;
+}
+
+.chart-section {
+  display: flex;
+  gap: 2rem;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.chart-box {
+  flex: 1;
+  min-width: 350px;
+  max-width: 600px;
+  background-color: #fff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+.toggle-btn-container {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+  margin: 1rem 0 2rem;
+}
+
+.toggle-btn, .export-btn {
+  padding: 0.7rem 1.4rem;
+  font-size: 0.95rem;
+  font-weight: 600;
+  border-radius: 8px;
+  border: none;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.toggle-btn {
+  background-color: #4b7bec;
+  color: white;
+}
+
+.export-btn {
+  background-color: #26de81;
+  color: white;
+}
+
+.toggle-btn:hover {
+  background-color: #3867d6;
+}
+
+.export-btn:hover {
+  background-color: #20bf6b;
+}
+
+.numeric-summary {
+  margin-top: 2rem;
+  overflow-x: auto;
+}
+
+.numeric-summary h4 {
+  font-size: 1.25rem;
+  margin-bottom: 1rem;
+}
+
+.numeric-summary table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: #fff;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 1px 8px rgba(0, 0, 0, 0.05);
+}
+
+.numeric-summary th,
+.numeric-summary td {
+  padding: 0.9rem;
+  text-align: center;
+  border-bottom: 1px solid #e5eaf2;
+}
+
+.numeric-summary th {
+  background-color: #eaf0f6;
+  font-weight: 600;
+  color: #222f3e;
+}
+
+.numeric-summary tr:nth-child(even) {
+  background-color: #f8f9fa;
+}
+
+.numeric-summary .top-row {
+  background-color: #fffbe6;
+  font-weight: bold;
+}
+
+.detail-panel {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.6s ease;
+}
+
+.detail-panel.open {
+  /* FIX: Large enough to never clip content regardless of candidate count */
+  max-height: 9999px;
+  margin-top: 2rem;
+}
+
+.detail-content {
+  background-color: #ffffff;
+  border-radius: 12px;
+  padding: 1.5rem;
+  box-shadow: 0 1px 12px rgba(0, 0, 0, 0.04);
+}
+
+/* ── Skill Gap Table ──────────────────────────────────────────────────────── */
+
+.skill-table {
+  width: 100%;
+  margin-top: 1rem;
+  border-collapse: collapse;
+  font-size: 0.95rem;
+  table-layout: fixed;
+}
+
+.skill-table th,
+.skill-table td {
+  padding: 0.6rem;
+  border-bottom: 1px solid #dbe4f0;
+  text-align: left;
+  vertical-align: top;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+}
+
+/* Candidate: 15% | Matched: 35% | Minor: 25% | Major: 25% */
+.skill-table th:nth-child(1),
+.skill-table td:nth-child(1) { width: 15%; }
+
+.skill-table th:nth-child(2),
+.skill-table td:nth-child(2) { width: 35%; }
+
+.skill-table th:nth-child(3),
+.skill-table td:nth-child(3) { width: 25%; }
+
+.skill-table th:nth-child(4),
+.skill-table td:nth-child(4) { width: 25%; }
+
+/* ── Tags ─────────────────────────────────────────────────────────────────── */
+
+.tag {
+  display: inline-block;
+  background-color: #eee;
+  border-radius: 20px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.8rem;
+  margin: 0.2rem;
+  white-space: normal;
+  word-break: break-word;
+}
+
+.tag-green {
+  background-color: #d4edda;
+  color: #256029;
+}
+
+.tag-yellow {
+  background-color: #fff3cd;
+  color: #8f6a00;
+}
+
+.tag-red {
+  background-color: #f8d7da;
+  color: #842029;
+}
+
+/* ── Suggestions Grid ─────────────────────────────────────────────────────── */
+
+.suggestions-grid {
+  display: grid;
+  /* FIX: Always show all candidates in equal columns, min 200px each */
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1.5rem;
+  margin-top: 2rem;
+}
+
+.suggestion-box {
+  background-color: #f7f9fc;
+  padding: 1.2rem;
+  border-radius: 12px;
+  border-left: 6px solid #4b7bec;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+  transition: transform 0.3s ease;
+  /* FIX: Prevent box from being clipped by parent overflow */
+  overflow: visible;
+}
+
+.suggestion-box:hover {
+  transform: translateY(-4px);
+}
+
+.suggestion-box h5 {
+  margin-bottom: 0.6rem;
+  color: #34495e;
+}
+
+.suggestion-box p {
+  margin-bottom: 0.4rem;
+  color: #555;
+}
+
+.suggestion-box ul {
+  margin: 0;
+  padding-left: 1.1rem;
+  color: #333;
+}

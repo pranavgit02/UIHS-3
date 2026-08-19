@@ -1,0 +1,1261 @@
+/* ============================================================
+   InterviewPage.css  —  Full stylesheet
+   ============================================================ */
+
+/* ── Page shell ─────────────────────────────────────────────── */
+.interview-page {
+  padding: 2rem;
+  max-width: 1200px;
+  margin: 0 auto;
+  font-family: 'Segoe UI', sans-serif;
+  color: #1a1a2e;
+}
+
+.page-title {
+  font-size: 1.7rem;
+  font-weight: 700;
+  margin-bottom: 1.5rem;
+  color: #1a1a2e;
+}
+
+/* ── Banners ─────────────────────────────────────────────────── */
+.banner {
+  border-radius: 10px;
+  padding: 0.7rem 1.1rem;
+  font-size: 0.88rem;
+  font-weight: 500;
+  margin-bottom: 1rem;
+}
+
+.banner-error {
+  background: #fde8ea;
+  color: #9b1c1c;
+  border: 1px solid #fca5a5;
+}
+
+.banner-success {
+  background: #d1fae5;
+  color: #065f46;
+  border: 1px solid #6ee7b7;
+}
+
+/* ── Role selector ──────────────────────────────────────────── */
+.role-selector {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.8rem;
+}
+
+.field-label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #555;
+  white-space: nowrap;
+}
+
+.role-select {
+  padding: 0.5rem 0.85rem;
+  border: 1.5px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  min-width: 280px;
+  background: #fff;
+  cursor: pointer;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.role-select:focus {
+  border-color: #0055ff;
+  box-shadow: 0 0 0 3px rgba(0, 85, 255, 0.1);
+}
+
+/* ── Loading bar ─────────────────────────────────────────────── */
+.loading-bar {
+  text-align: center;
+  padding: 2rem;
+  font-size: 0.9rem;
+  color: #888;
+}
+
+/* ── Section cards ───────────────────────────────────────────── */
+.section-card {
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid #e8e8f0;
+  padding: 1.5rem;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.05);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.2rem;
+}
+
+.section-header h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0;
+  color: #1a1a2e;
+}
+
+.section-icon {
+  font-size: 1.1rem;
+}
+
+.pending-header h3  { color: #92400e; }
+.completed-header h3 { color: #065f46; }
+
+.count-badge {
+  background: #f0f0ff;
+  color: #5c5cff;
+  border-radius: 20px;
+  padding: 0.15rem 0.65rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  margin-left: 2px;
+}
+
+/* ── Table ───────────────────────────────────────────────────── */
+.table-scroll {
+  overflow-x: auto;
+}
+
+.candidate-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86rem;
+}
+
+.candidate-table th {
+  background: #f7f7fb;
+  color: #555;
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 2px solid #eee;
+  white-space: nowrap;
+}
+
+.candidate-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #f0f0f0;
+  vertical-align: middle;
+  color: #333;
+}
+
+.candidate-table tr:last-child td {
+  border-bottom: none;
+}
+
+.candidate-table tr:hover td {
+  background: #fafafe;
+}
+
+.empty-row {
+  text-align: center;
+  color: #aaa;
+  font-style: italic;
+  padding: 2rem !important;
+}
+
+/* ── Candidate name / id in table ────────────────────────────── */
+.cand-name {
+  font-weight: 600;
+  color: #1a1a2e;
+  font-size: 0.88rem;
+}
+
+.cand-id {
+  font-size: 0.75rem;
+  color: #aaa;
+  margin-top: 2px;
+}
+
+/* ── HR tag ──────────────────────────────────────────────────── */
+.hr-tag {
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #5c5cff;
+  white-space: nowrap;
+}
+
+/* ── Date-time cell ──────────────────────────────────────────── */
+.datetime-cell {
+  font-size: 0.82rem;
+  white-space: nowrap;
+  color: #444;
+}
+
+/* ── Meeting link button ─────────────────────────────────────── */
+.meeting-link-btn {
+  display: inline-block;
+  background: #e8f8f4;
+  color: #00b894;
+  border: 1px solid #b2dfdb;
+  border-radius: 6px;
+  padding: 0.25rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.15s;
+}
+
+.meeting-link-btn:hover {
+  background: #c8f0e8;
+  text-decoration: none;
+}
+
+/* ── Resume / PDF link ───────────────────────────────────────── */
+.link-btn {
+  color: #0055ff;
+  font-weight: 600;
+  font-size: 0.82rem;
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.link-btn:hover {
+  text-decoration: underline;
+}
+
+/* ── Round badges ────────────────────────────────────────────── */
+.round-badges {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  align-items: center;
+}
+
+.round-badge {
+  background: #eef2ff;
+  color: #4f46e5;
+  border: 1px solid #c7d2fe;
+  border-radius: 6px;
+  padding: 0.22rem 0.55rem;
+  font-size: 0.74rem;
+  font-weight: 600;
+  cursor: default;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+
+.round-badge.clickable {
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.round-badge.clickable:hover {
+  background: #c7d2fe;
+}
+
+.round-badge.add-round {
+  background: #fff7ed;
+  color: #c2410c;
+  border-color: #fed7aa;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.round-badge.add-round:hover {
+  background: #fed7aa;
+}
+
+.no-rounds {
+  font-size: 0.78rem;
+  color: #bbb;
+  font-style: italic;
+}
+
+/* ── Notes button ────────────────────────────────────────────── */
+.btn-notes {
+  position: relative;
+  background: #fffbeb;
+  color: #92400e;
+  border: 1px solid #fde68a;
+  border-radius: 8px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.btn-notes:hover {
+  background: #fef3c7;
+}
+
+/* Orange dot when notes exist */
+.notes-dot {
+  width: 7px;
+  height: 7px;
+  background: #f59e0b;
+  border-radius: 50%;
+  display: inline-block;
+  flex-shrink: 0;
+}
+
+/* ── Complete button ─────────────────────────────────────────── */
+.btn-complete {
+  background: #d1fae5;
+  color: #065f46;
+  border: 1px solid #6ee7b7;
+  border-radius: 8px;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.btn-complete:hover:not(:disabled) {
+  background: #a7f3d0;
+}
+
+.btn-complete.btn-disabled,
+.btn-complete:disabled {
+  background: #f3f4f6;
+  color: #9ca3af;
+  border-color: #e5e7eb;
+  cursor: not-allowed;
+}
+
+/* ── Reopen button ───────────────────────────────────────────── */
+.btn-reopen {
+  background: #fff7ed;
+  color: #c2410c;
+  border: 1px solid #fed7aa;
+  border-radius: 8px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background 0.2s;
+}
+
+.btn-reopen:hover {
+  background: #ffedd5;
+}
+
+/* ── Overall avg score ───────────────────────────────────────── */
+.avg-score {
+  font-weight: 700;
+  color: #1a1a2e;
+  font-size: 0.88rem;
+}
+
+/* ── Hire badges ─────────────────────────────────────────────── */
+.hire-badge {
+  display: inline-block;
+  border-radius: 6px;
+  padding: 0.2rem 0.6rem;
+  font-size: 0.78rem;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.hire-strong {
+  background: #d1fae5;
+  color: #065f46;
+  border: 1px solid #6ee7b7;
+}
+
+.hire-yes {
+  background: #dbeafe;
+  color: #1e40af;
+  border: 1px solid #93c5fd;
+}
+
+.hire-weak {
+  background: #fef9c3;
+  color: #854d0e;
+  border: 1px solid #fde047;
+}
+
+.hire-no {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+
+/* ── Modal backdrop ──────────────────────────────────────────── */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+  padding: 1rem;
+}
+
+/* ── Feedback modal ──────────────────────────────────────────── */
+.modal-content {
+  background: #fff;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 520px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 1.3rem 1.5rem 1rem;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.modal-header h3 {
+  font-size: 1.05rem;
+  font-weight: 700;
+  margin: 0 0 0.2rem;
+  color: #1a1a2e;
+}
+
+.modal-subtitle {
+  font-size: 0.83rem;
+  color: #888;
+  margin: 0;
+}
+
+.round-label {
+  font-weight: 700;
+  color: #4f46e5;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  color: #bbb;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  flex-shrink: 0;
+  margin-left: 1rem;
+}
+
+.modal-close:hover {
+  color: #dc2626;
+}
+
+/* ── Form fields inside modal ────────────────────────────────── */
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.field-group input,
+.field-group select,
+.field-group textarea {
+  padding: 0.5rem 0.8rem;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 8px;
+  font-size: 0.88rem;
+  font-family: 'Segoe UI', sans-serif;
+  outline: none;
+  transition: border 0.2s;
+  color: #1a1a2e;
+  background: #fafafa;
+}
+
+.field-group input:focus,
+.field-group select:focus,
+.field-group textarea:focus {
+  border-color: #0055ff;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(0, 85, 255, 0.08);
+}
+
+.field-group input:disabled,
+.field-group select:disabled,
+.field-group textarea:disabled {
+  background: #f9fafb;
+  color: #6b7280;
+  cursor: not-allowed;
+}
+
+.scale-hint {
+  font-size: 0.75rem;
+  color: #aaa;
+  font-weight: 400;
+}
+
+/* ── Ratings grid (3 columns) ────────────────────────────────── */
+.ratings-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr;
+  gap: 0.8rem;
+}
+
+@media (max-width: 560px) {
+  .ratings-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Modal action buttons ────────────────────────────────────── */
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem 1.4rem;
+  border-top: 1px solid #f0f0f0;
+}
+
+.btn-submit {
+  background: #0055ff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1.4rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-submit:hover:not(:disabled) {
+  background: #0040cc;
+}
+
+.btn-submit:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.btn-cancel {
+  background: #f3f4f6;
+  color: #555;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1.2rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-cancel:hover {
+  background: #e5e7eb;
+}
+
+/* ── Notes modal ─────────────────────────────────────────────── */
+.notes-modal {
+  background: #fff;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 580px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  max-height: 90vh;
+}
+
+.notes-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem 1.4rem;
+  flex: 1;
+}
+
+.notes-hint {
+  font-size: 0.8rem;
+  color: #9ca3af;
+  margin: 0;
+  line-height: 1.5;
+}
+
+.notes-textarea {
+  width: 100%;
+  border: 1.5px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 0.85rem 1rem;
+  font-size: 0.88rem;
+  font-family: 'Segoe UI', sans-serif;
+  line-height: 1.65;
+  resize: vertical;
+  outline: none;
+  color: #1a1a2e;
+  background: #fafafa;
+  transition: border 0.2s;
+  box-sizing: border-box;
+}
+
+.notes-textarea:focus {
+  border-color: #f59e0b;
+  background: #fff;
+  box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.1);
+}
+
+.notes-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.notes-char-count {
+  font-size: 0.74rem;
+  color: #bbb;
+}
+
+.notes-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.notes-saved-msg {
+  font-size: 0.8rem;
+  color: #16a34a;
+  font-weight: 600;
+}
+
+.btn-save-notes {
+  background: #f59e0b;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.48rem 1.1rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: background 0.2s;
+  white-space: nowrap;
+}
+
+.btn-save-notes:hover:not(:disabled) {
+  background: #d97706;
+}
+
+.btn-save-notes:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ── View-only feedback button (rounds by other interviewers) ─────────────── */
+.btn-view-feedback {
+  padding: 4px 10px;
+  font-size: 0.78rem;
+  border-radius: 6px;
+  border: 1px solid #94a3b8;
+  background: #f1f5f9;
+  color: #475569;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+.btn-view-feedback:hover {
+  background: #e2e8f0;
+}
+
+/* ── Info banner (view-only notice inside modal) ─────────────────────────── */
+.banner-info {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  border-radius: 6px;
+  padding: 0.6rem 1rem;
+  font-size: 0.85rem;
+}
+
+/* ═════════════════════════════════════════════════════════════════════════
+   APPEND THESE RULES TO THE END OF YOUR EXISTING InterviewPage.css
+   (new classes only — nothing here overrides your current styles)
+   ═════════════════════════════════════════════════════════════════════════ */
+
+/* ── Tabs ──────────────────────────────────────────────────────────────── */
+.ip-tabs {
+  display: flex;
+  gap: 6px;
+  margin: 0.5rem 0 1rem;
+  border-bottom: 2px solid #eef2f7;
+}
+.ip-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  color: #5b6577;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.65rem 1.1rem;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: color .15s ease, border-color .15s ease;
+}
+.ip-tab:hover { color: #0055ff; }
+.ip-tab.active {
+  color: #0055ff;
+  border-bottom-color: #0055ff;
+}
+.ip-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: #eef2f7;
+  color: #5b6577;
+}
+.ip-tab.active .ip-tab-count {
+  background: #0055ff;
+  color: #fff;
+}
+
+/* ── Search ────────────────────────────────────────────────────────────── */
+.ip-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  max-width: 380px;
+  background: #f7f9fc;
+  border: 1px solid #e3e9f4;
+  border-radius: 10px;
+  padding: 0 0.6rem;
+  margin-bottom: 1rem;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.ip-search-wrap:focus-within {
+  border-color: #0055ff;
+  box-shadow: 0 0 0 3px rgba(0,85,255,.12);
+}
+.ip-search-icon { font-size: 0.9rem; opacity: .7; }
+.ip-search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0.55rem 0.5rem;
+  font-size: 0.9rem;
+  color: #1f2937;
+}
+.ip-search-clear {
+  border: none;
+  background: transparent;
+  color: #9aa3b2;
+  cursor: pointer;
+  font-size: 0.8rem;
+  padding: 2px 4px;
+  border-radius: 6px;
+  transition: color .15s ease, background .15s ease;
+}
+.ip-search-clear:hover { color: #ef4444; background: #fef2f2; }
+
+/* ── Interview status pill ─────────────────────────────────────────────── */
+.ip-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.ip-status--pending {
+  color: #92400e;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+}
+.ip-status--done {
+  color: #065f46;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+}
+
+/* ── Toast — top-right notification (matches the HR portal pattern) ────── */
+.ip-toast-container {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+.ip-toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 260px;
+  max-width: 400px;
+  padding: 0.75rem 1.1rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.13);
+  animation: ip-toast-in 0.28s ease;
+  pointer-events: auto;
+}
+.ip-toast--success {
+  background: #ecfdf5;
+  color: #065f46;
+  border-left: 4px solid #10b981;
+}
+.ip-toast--error {
+  background: #fef2f2;
+  color: #991b1b;
+  border-left: 4px solid #ef4444;
+}
+.ip-toast-icon { font-size: 1.1rem; flex-shrink: 0; }
+.ip-toast-msg { line-height: 1.4; }
+
+@keyframes ip-toast-in {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0);    }
+}
+
+/* ═════════════════════════════════════════════════════════════════════════
+   APPEND THESE RULES TO THE END OF YOUR EXISTING InterviewPage.css
+   (new classes only — nothing here overrides your current styles)
+   ═════════════════════════════════════════════════════════════════════════ */
+
+/* ── Tabs ──────────────────────────────────────────────────────────────── */
+.ip-tabs {
+  display: flex;
+  gap: 6px;
+  margin: 0.5rem 0 1rem;
+  border-bottom: 2px solid #eef2f7;
+}
+.ip-tab {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  border: none;
+  background: transparent;
+  color: #5b6577;
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 0.65rem 1.1rem;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: color .15s ease, border-color .15s ease;
+}
+.ip-tab:hover { color: #0055ff; }
+.ip-tab.active {
+  color: #0055ff;
+  border-bottom-color: #0055ff;
+}
+.ip-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  font-size: 0.76rem;
+  font-weight: 700;
+  background: #eef2f7;
+  color: #5b6577;
+}
+.ip-tab.active .ip-tab-count {
+  background: #0055ff;
+  color: #fff;
+}
+
+/* ── Search ────────────────────────────────────────────────────────────── */
+.ip-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  max-width: 380px;
+  background: #f7f9fc;
+  border: 1px solid #e3e9f4;
+  border-radius: 10px;
+  padding: 0 0.6rem;
+  margin-bottom: 1rem;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.ip-search-wrap:focus-within {
+  border-color: #0055ff;
+  box-shadow: 0 0 0 3px rgba(0,85,255,.12);
+}
+.ip-search-icon { font-size: 0.9rem; opacity: .7; }
+.ip-search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0.55rem 0.5rem;
+  font-size: 0.9rem;
+  color: #1f2937;
+}
+.ip-search-clear {
+  border: none;
+  background: transparent;
+  color: #9aa3b2;
+  cursor: pointer;
+  font-size: 0.8rem;
+  padding: 2px 4px;
+  border-radius: 6px;
+  transition: color .15s ease, background .15s ease;
+}
+.ip-search-clear:hover { color: #ef4444; background: #fef2f2; }
+
+/* ── Interview status pill ─────────────────────────────────────────────── */
+.ip-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+.ip-status--pending {
+  color: #92400e;
+  background: #fffbeb;
+  border: 1px solid #fde68a;
+}
+.ip-status--done {
+  color: #065f46;
+  background: #ecfdf5;
+  border: 1px solid #a7f3d0;
+}
+
+/* ── Toast — top-right notification (matches the HR portal pattern) ────── */
+.ip-toast-container {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+.ip-toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 260px;
+  max-width: 400px;
+  padding: 0.75rem 1.1rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.13);
+  animation: ip-toast-in 0.28s ease;
+  pointer-events: auto;
+}
+.ip-toast--success {
+  background: #ecfdf5;
+  color: #065f46;
+  border-left: 4px solid #10b981;
+}
+.ip-toast--error {
+  background: #fef2f2;
+  color: #991b1b;
+  border-left: 4px solid #ef4444;
+}
+.ip-toast-icon { font-size: 1.1rem; flex-shrink: 0; }
+.ip-toast-msg { line-height: 1.4; }
+
+@keyframes ip-toast-in {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0);    }
+}
+
+/* ── Feedback modal — wider so labels and options are never cut off ────── */
+.interview-page .modal-content {
+  min-width: 560px;
+  width: clamp(560px, 62vw, 740px);
+  max-height: 90vh;
+  overflow-y: auto;
+  box-sizing: border-box;
+}
+
+/* ── Ratings grid — each column wide enough for the longest option text ── */
+.interview-page .ratings-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+  gap: 1rem;
+}
+
+/* ── Modal form body — breathing room ────────────────────────────────────*/
+.interview-page .modal-content select,
+.interview-page .modal-content input[type="date"],
+.interview-page .modal-content textarea {
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* Responsive: full width on small screens */
+@media (max-width: 620px) {
+  .interview-page .modal-content {
+    min-width: calc(100vw - 2rem);
+    width: calc(100vw - 2rem);
+  }
+  .interview-page .ratings-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ── Server-side pagination ─────────────────────────────────────────────── */
+.ip-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 0 0.1rem;
+  margin-top: 0.75rem;
+  border-top: 1px solid #eef2f7;
+}
+
+.ip-pagination-summary {
+  font-size: 0.82rem;
+  color: #6b7280;
+}
+
+.ip-pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.ip-page-btn {
+  padding: 0.45rem 0.8rem;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  background: #fff;
+  color: #374151;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.ip-page-btn:hover:not(:disabled) {
+  background: #eff6ff;
+  border-color: #0055ff;
+  color: #0055ff;
+}
+
+.ip-page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.ip-page-indicator {
+  min-width: 92px;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+@media (max-width: 720px) {
+  .ip-pagination {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .ip-pagination-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* ── Search + Pending Interview date filter toolbar ─────────────────────── */
+.ip-filter-toolbar {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+/* The toolbar owns the bottom spacing now. */
+.ip-filter-toolbar .ip-search-wrap {
+  margin-bottom: 0;
+  flex: 1 1 320px;
+}
+
+.ip-date-filter {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.65rem;
+  padding: 0.55rem 0.65rem;
+  border: 1px solid #e3e9f4;
+  border-radius: 10px;
+  background: #f7f9fc;
+  min-height: 48px;
+  box-sizing: border-box;
+}
+
+.ip-date-filter.active {
+  border-color: #93c5fd;
+  background: #eff6ff;
+}
+
+.ip-date-filter-title {
+  align-self: center;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #475569;
+  white-space: nowrap;
+  margin-right: 0.1rem;
+}
+
+.ip-date-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.ip-date-field span {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.ip-date-field input[type="date"] {
+  height: 32px;
+  padding: 0.25rem 0.45rem;
+  border: 1px solid #d7deea;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #1f2937;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 0.8rem;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.ip-date-field input[type="date"]:focus {
+  border-color: #0055ff;
+  box-shadow: 0 0 0 2px rgba(0, 85, 255, 0.1);
+}
+
+.ip-date-filter-clear {
+  align-self: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #64748b;
+  font-size: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.ip-date-filter-clear:hover {
+  color: #dc2626;
+  background: #fee2e2;
+}
+
+@media (max-width: 780px) {
+  .ip-date-filter {
+    width: 100%;
+    flex-wrap: wrap;
+  }
+
+  .ip-date-filter-title {
+    width: 100%;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Long-content safety: Interviewer feedback / notes dialogs
+   Header and actions stay usable while form/comment content scrolls internally.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.interview-page .modal-content {
+  max-height: calc(100vh - 2rem);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.interview-page .modal-header,
+.interview-page .modal-actions {
+  flex: 0 0 auto;
+}
+
+.interview-page .interview-modal-body {
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding: 1rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.interview-page .field-group textarea {
+  width: 100%;
+  box-sizing: border-box;
+  max-height: 220px;
+  overflow-y: auto;
+  resize: vertical;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.interview-page .banner,
+.interview-page .modal-subtitle,
+.interview-page .notes-hint {
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.interview-page .notes-modal {
+  max-height: calc(100vh - 2rem);
+}
+
+.interview-page .notes-body {
+  min-height: 0;
+  overflow-y: auto;
+}
+
+.interview-page .notes-textarea {
+  max-height: 50vh;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+@media (max-width: 620px) {
+  .interview-page .modal-content,
+  .interview-page .notes-modal {
+    max-height: calc(100vh - 1.5rem);
+  }
+}
+

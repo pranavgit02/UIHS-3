@@ -1,0 +1,771 @@
+.container {
+  max-width: 1100px;
+  margin: 2.5rem auto;
+  padding: 2.5rem;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+h2, h3, h4 {
+  font-size: 1.6rem;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid #007bff;
+  padding-bottom: 0.5rem;
+}
+
+.select-role {
+  margin-bottom: 2.5rem;
+}
+
+.form-group label {
+  font-weight: 600;
+  margin-bottom: 0.5rem;
+  display: block;
+  font-size: 1rem;
+}
+
+.form-select {
+  width: 100%;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+  background-color: #f9f9f9;
+}
+
+.candidate-section {
+  margin-bottom: 3rem;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 1rem;
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.table th,
+.table td {
+  padding: 1.1rem;
+  border: 1px solid #e0e0e0;
+  text-align: center;
+  vertical-align: middle;
+  font-size: 1rem;
+}
+
+.table th {
+  background-color: #f1f4f8;
+  font-weight: 600;
+  color: #333;
+  text-transform: uppercase;
+}
+
+.table td {
+  color: #444;
+}
+
+.table tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+/* Buttons for actions */
+button.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.5rem 0.8rem;
+  font-size: 0.95rem;
+  border-radius: 6px;
+  transition: all 0.2s ease-in-out;
+}
+
+.btn-outline-primary {
+  color: #007bff;
+  border: 1px solid #007bff;
+  background-color: transparent;
+}
+
+.btn-outline-primary:hover {
+  background-color: #e6f0ff;
+}
+
+.btn-outline-danger {
+  color: #dc3545;
+  border: 1px solid #dc3545;
+  background-color: transparent;
+}
+
+.btn-outline-danger:hover {
+  background-color: #fce6e9;
+}
+
+.empty-message {
+  text-align: center;
+  font-style: italic;
+  color: #888;
+  margin: 2rem 0;
+}
+
+@media screen and (max-width: 768px) {
+  .table th, .table td {
+    font-size: 0.9rem;
+    padding: 0.6rem;
+  }
+
+  .container {
+    padding: 1.2rem;
+  }
+
+  h2, h3, h4 {
+    font-size: 1.3rem;
+  }
+
+  .form-select {
+    padding: 0.6rem;
+    font-size: 0.95rem;
+  }
+
+  button.btn {
+    padding: 0.4rem 0.6rem;
+    font-size: 0.85rem;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   View Candidates page — tab strip styles
+   Append this block to the END of your existing ViewCandidates.css.
+   Purely additive — doesn't touch any existing rules.
+   ───────────────────────────────────────────────────────────────────────── */
+
+.viewcand-tabs {
+  display: flex;
+  gap: 4px;
+  margin: 1rem 0 1.25rem;
+  border-bottom: 2px solid #e2e8f0;
+  flex-wrap: wrap;
+}
+
+.viewcand-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #64748b;
+  transition: all 0.2s ease;
+  margin-bottom: -2px; /* overlap the container's bottom border */
+  font-family: inherit;
+}
+
+.viewcand-tab:hover {
+  color: #3b82f6;
+  background: rgba(59, 130, 246, 0.05);
+}
+
+.viewcand-tab.active {
+  color: #3b82f6;
+  border-bottom-color: #3b82f6;
+  font-weight: 600;
+}
+
+.viewcand-tab-icon {
+  font-size: 1rem;
+}
+
+.viewcand-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 11px;
+  background: #475569; /* slate-600 — high-contrast pill */
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.viewcand-tab.active .viewcand-tab-count {
+  background: #3b82f6;
+  color: #ffffff;
+}
+
+/* Special-case the Rejected tab so its count badge feels appropriately
+   weighty when there are rejected candidates (red instead of grey/blue). */
+.viewcand-tab-count.count-danger {
+  background: #dc2626;
+  color: #ffffff;
+}
+
+.viewcand-tab.active .viewcand-tab-count.count-danger {
+  background: #b91c1c;
+  color: #ffffff;
+}
+
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Toast — top-right notification
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.vc-toast-container {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.vc-toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 260px;
+  max-width: 400px;
+  padding: 0.75rem 1.1rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.13);
+  animation: vc-toast-in 0.28s ease;
+  pointer-events: auto;
+}
+
+.vc-toast--success {
+  background: #ecfdf5;
+  color: #065f46;
+  border-left: 4px solid #10b981;
+}
+
+.vc-toast--error {
+  background: #fef2f2;
+  color: #991b1b;
+  border-left: 4px solid #ef4444;
+}
+
+.vc-toast-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.vc-toast-msg {
+  line-height: 1.4;
+}
+
+@keyframes vc-toast-in {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0);    }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Confirmation Dialog — centered popup
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.vc-confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.vc-confirm-box {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 2rem 2.25rem;
+  max-width: 420px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+  animation: vc-confirm-in 0.22s ease;
+}
+
+@keyframes vc-confirm-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1);    }
+}
+
+.vc-confirm-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.vc-confirm-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 0.5rem;
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.vc-confirm-msg {
+  font-size: 0.9rem;
+  color: #64748b;
+  margin-bottom: 1.5rem;
+  line-height: 1.55;
+}
+
+.vc-confirm-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.vc-confirm-btn {
+  padding: 0.55rem 1.4rem;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.vc-confirm-btn:hover { opacity: 0.85; }
+
+.vc-confirm-btn--cancel {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.vc-confirm-btn--ok { color: #ffffff; }
+
+.vc-confirm-btn--danger  { background: #ef4444; }
+.vc-confirm-btn--warning { background: #f97316; }
+.vc-confirm-btn--success { background: #10b981; }
+
+/* ── Candidate Search Bar ──────────────────────────────────────────────────── */
+.vc-search-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.25rem;
+}
+
+.vc-search-input-wrap {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+}
+
+.vc-search-icon {
+  position: absolute;
+  left: 0.75rem;
+  color: #94a3b8;
+  font-size: 0.9rem;
+  pointer-events: none;
+}
+
+.vc-search-input {
+  width: 100%;
+  padding: 0.5rem 2.4rem 0.5rem 2.2rem;
+  border: 1.5px solid #d1d5db;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  outline: none;
+  transition: border-color 0.2s;
+  background: #fff;
+}
+
+.vc-search-input:focus {
+  border-color: #3b82f6;
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+}
+
+.vc-search-clear {
+  position: absolute;
+  right: 0.6rem;
+  background: none;
+  border: none;
+  color: #94a3b8;
+  cursor: pointer;
+  padding: 0.2rem;
+  display: flex;
+  align-items: center;
+  font-size: 0.85rem;
+}
+
+.vc-search-clear:hover { color: #ef4444; }
+
+.vc-search-btn {
+  white-space: nowrap;
+  padding: 0.5rem 1.2rem;
+  border-radius: 8px;
+  font-size: 0.92rem;
+}
+
+/* ── Search Results Panel ──────────────────────────────────────────────────── */
+.vc-search-results-panel {
+  background: #f8fafc;
+  border: 1.5px solid #e2e8f0;
+  border-radius: 10px;
+  padding: 1rem 1.25rem;
+  margin-bottom: 1.5rem;
+}
+
+.vc-search-results-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.85rem;
+  font-size: 0.92rem;
+  color: #475569;
+}
+
+.vc-search-table {
+  font-size: 0.88rem;
+  background: #fff;
+}
+
+/* ── Matched Roles Modal Overlay ───────────────────────────────────────────── */
+.vc-modal-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(3px);
+  z-index: 1000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+}
+
+.vc-modal-box {
+  background: #fff;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 560px;
+  max-height: 80vh;
+  display: flex;
+  flex-direction: column;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+  overflow: hidden;
+}
+
+/* ── Modal Header ──────────────────────────────────────────────────────────── */
+.vc-modal-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 1.1rem 1.4rem;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.vc-modal-title-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.vc-modal-icon {
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.vc-modal-title {
+  margin: 0;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #1e293b;
+}
+
+.vc-modal-subtitle {
+  margin: 0.15rem 0 0;
+  font-size: 0.82rem;
+  color: #64748b;
+}
+
+.vc-modal-close {
+  background: none;
+  border: none;
+  color: #94a3b8;
+  font-size: 1rem;
+  cursor: pointer;
+  padding: 0.3rem;
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  transition: color 0.15s, background 0.15s;
+}
+
+.vc-modal-close:hover {
+  color: #ef4444;
+  background: #fee2e2;
+}
+
+/* ── Modal Body ────────────────────────────────────────────────────────────── */
+.vc-modal-body {
+  overflow-y: auto;
+  padding: 1rem 1.4rem 1.4rem;
+  flex: 1;
+}
+
+.vc-modal-loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 2.5rem 1rem;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.vc-modal-spinner {
+  width: 30px;
+  height: 30px;
+  border: 3px solid #e2e8f0;
+  border-top-color: #3b82f6;
+  border-radius: 50%;
+  animation: vc-spin 0.75s linear infinite;
+}
+
+@keyframes vc-spin {
+  to { transform: rotate(360deg); }
+}
+
+.vc-modal-error {
+  color: #ef4444;
+  text-align: center;
+  padding: 2rem;
+  font-size: 0.9rem;
+}
+
+.vc-modal-empty {
+  text-align: center;
+  color: #94a3b8;
+  padding: 2rem;
+  font-size: 0.9rem;
+}
+
+/* ── Matched Role Rows ─────────────────────────────────────────────────────── */
+.vc-matched-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.vc-matched-row {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.75rem 0.9rem;
+  background: #f8fafc;
+  border: 1px solid #e2e8f0;
+  border-radius: 10px;
+  transition: background 0.15s;
+}
+
+.vc-matched-row:hover {
+  background: #f1f5f9;
+}
+
+.vc-matched-rank {
+  font-size: 1.2rem;
+  min-width: 28px;
+  text-align: center;
+}
+
+.vc-rank-num {
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #94a3b8;
+}
+
+.vc-matched-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.vc-matched-role {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #1e293b;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.vc-matched-dept {
+  font-size: 0.78rem;
+  color: #64748b;
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: 0.15rem;
+}
+
+.vc-role-status-tag {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 0.1rem 0.45rem;
+  border-radius: 20px;
+  text-transform: capitalize;
+}
+
+.vc-role-status-tag.open   { background: #dcfce7; color: #16a34a; }
+.vc-role-status-tag.closed { background: #fee2e2; color: #dc2626; }
+
+.vc-matched-score-wrap {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.25rem;
+  min-width: 110px;
+}
+
+.vc-matched-bar-track {
+  width: 100px;
+  height: 6px;
+  background: #e2e8f0;
+  border-radius: 99px;
+  overflow: hidden;
+}
+
+.vc-matched-bar-fill {
+  height: 100%;
+  border-radius: 99px;
+  transition: width 0.5s ease;
+}
+
+.vc-matched-score-right {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+}
+
+.vc-matched-pct {
+  font-size: 0.88rem;
+  font-weight: 700;
+}
+
+.vc-matched-label {
+  font-size: 0.72rem;
+  font-weight: 500;
+}
+
+/* ── Server-side pagination ─────────────────────────────────────────────── */
+.vc-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: 1rem;
+  padding: 0.9rem 0.25rem 0.1rem;
+  border-top: 1px solid #e5e7eb;
+}
+
+.vc-search-pagination {
+  padding-left: 0;
+  padding-right: 0;
+}
+
+.vc-pagination-summary {
+  font-size: 0.84rem;
+  color: #64748b;
+}
+
+.vc-pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.vc-page-btn {
+  padding: 0.45rem 0.8rem;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  background: #fff;
+  color: #374151;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.vc-page-btn:hover:not(:disabled) {
+  background: #eff6ff;
+  border-color: #3b82f6;
+  color: #2563eb;
+}
+
+.vc-page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.vc-page-indicator {
+  min-width: 94px;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #475569;
+}
+
+@media screen and (max-width: 720px) {
+  .vc-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .vc-pagination-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* ── Universal search: jump to candidate's real row ─────────────────────── */
+.vc-search-candidate-link {
+  border: none;
+  background: transparent;
+  padding: 0;
+  margin: 0;
+  color: #2563eb;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  text-align: left;
+}
+
+.vc-search-candidate-link:hover:not(:disabled) {
+  color: #1d4ed8;
+}
+
+.vc-search-candidate-link:focus-visible {
+  outline: 2px solid #93c5fd;
+  outline-offset: 3px;
+  border-radius: 3px;
+}
+
+.vc-search-candidate-link:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+/* Applied for exactly 500 ms by ViewCandidates.js after auto-navigation. */
+.vc-candidate-target-row > td {
+  background-color: #fff3bf !important;
+  box-shadow: inset 0 1px 0 #facc15, inset 0 -1px 0 #facc15;
+  transition: background-color 0.15s ease;
+}
+

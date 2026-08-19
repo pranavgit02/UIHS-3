@@ -1,0 +1,519 @@
+/* RolesPage.css */
+
+.container {
+  max-width: 1200px;
+  margin: 2rem auto;
+  padding: 2rem;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+  font-family: 'Segoe UI', sans-serif;
+}
+
+h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #222;
+  margin-bottom: 1.5rem;
+  border-bottom: 2px solid #007bff;
+  padding-bottom: 0.5rem;
+}
+
+.select-role {
+  margin-bottom: 2rem;
+}
+
+.select-role select {
+  width: 100%;
+  padding: 0.6rem;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  font-size: 1rem;
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 2.5rem;
+  border-radius: 12px;
+  overflow: hidden;
+  table-layout: auto;
+}
+
+.table th,
+.table td {
+  padding: 1rem;
+  border: 1px solid #e0e0e0;
+  text-align: center;
+  vertical-align: middle;
+}
+
+.table th {
+  background-color: #f1f4f8;
+  font-weight: 600;
+  color: #333;
+}
+
+.table tr:nth-child(even) {
+  background-color: #fafafa;
+}
+
+/* Actions Column */
+.action-buttons {
+  text-align: center;
+  vertical-align: middle;
+  padding: 0.5rem 0;
+}
+
+.icon-group {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.icon {
+  font-size: 18px;
+  cursor: pointer;
+  padding: 6px;
+  border-radius: 50%;
+  transition: background 0.2s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.25rem;
+  height: 2.25rem;
+}
+
+/* Icon color styles */
+.icon.edit {
+  color: #007bff;
+  background-color: #e7f1ff;
+}
+
+.icon.close {
+  color: #dc3545;
+  background-color: #ffe7e7;
+}
+
+.icon.delete {
+  color: #dc3545;
+  background-color: #ffe7e7;
+}
+
+.icon.view {
+  color: #28a745;
+  background-color: #e6f9ec;
+}
+
+.icon:hover {
+  opacity: 0.8;
+}
+
+/* ✅ JD Preview Column */
+.jd-preview-cell {
+  text-align: center;
+  min-width: 280px;
+  max-width: 420px;
+}
+
+/* ✅ JD Preview Text — 3 lines with ellipsis */
+.jd-preview-text {
+  font-size: 0.85rem;
+  color: #555;
+  overflow: hidden;
+  white-space: normal;
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  line-clamp: 3;
+  -webkit-box-orient: vertical;
+  text-overflow: ellipsis;
+  max-width: 350px;
+  vertical-align: middle;
+  text-align: center;
+  line-height: 1.5;
+}
+
+/* Empty Message */
+.empty-message {
+  text-align: center;
+  font-style: italic;
+  color: #888;
+  margin: 2rem 0;
+}
+
+/* ✅ View JD Modal — extra large, no horizontal scroll */
+.modal-xl {
+  max-width: 90vw !important;
+  margin: 1.75rem auto !important;
+}
+
+/* ✅ Center the View JD modal */
+.modal.d-block {
+  display: flex !important;
+  align-items: flex-start;
+  justify-content: center;
+}
+
+.modal-xl {
+  max-width: 90vw !important;
+  margin: 1.75rem auto !important;
+  left: 0 !important;
+  right: 0 !important;
+}
+
+/* ✅ JD View Content inside modal */
+.jd-view-content {
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 1rem;
+  line-height: 1.8;
+  color: #333;
+  padding: 1rem;
+  word-wrap: break-word;
+  overflow-wrap: break-word;
+  white-space: normal;
+}
+
+/* Responsive Tweaks */
+@media screen and (max-width: 768px) {
+  .container {
+    padding: 1rem;
+  }
+
+  .table th,
+  .table td {
+    font-size: 0.9rem;
+    padding: 0.6rem;
+  }
+
+  .icon {
+    font-size: 16px;
+    width: 2rem;
+    height: 2rem;
+  }
+
+  .icon-group {
+    gap: 6px;
+  }
+
+  /* ✅ JD preview on mobile */
+  .jd-preview-cell {
+    min-width: 160px;
+    max-width: 220px;
+  }
+
+  .jd-preview-text {
+    max-width: 180px;
+    -webkit-line-clamp: 3;
+  }
+
+  /* ✅ Full width modal on mobile */
+  .modal-xl {
+    max-width: 98vw !important;
+  }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Roles page — tab strip styles
+   Append this block to the END of your existing RolesPage.css.
+   Purely additive — doesn't touch any existing rules.
+   ───────────────────────────────────────────────────────────────────────── */
+
+.roles-tabs {
+  display: flex;
+  gap: 4px;
+  margin: 1rem 0 1.25rem;
+  border-bottom: 2px solid #e2e8f0;
+  flex-wrap: wrap;
+}
+
+.roles-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #64748b;
+  transition: all 0.2s ease;
+  margin-bottom: -2px; /* overlap the container's bottom border */
+  font-family: inherit;
+}
+
+.roles-tab:hover {
+  color: #3b82f6;
+  background: rgba(59, 130, 246, 0.05);
+}
+
+.roles-tab.active {
+  color: #3b82f6;
+  border-bottom-color: #3b82f6;
+  font-weight: 600;
+}
+
+.roles-tab-icon {
+  font-size: 1rem;
+}
+
+.roles-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 11px;
+  background: #475569; /* slate-600 — high-contrast pill */
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.roles-tab.active .roles-tab-count {
+  background: #3b82f6;
+  color: #ffffff;
+}
+
+/* The active tab panel sits flush with the bottom of the tab strip. A small
+   top margin gives the section heading some breathing room. */
+.roles-section {
+  margin-top: 0.5rem;
+}
+
+.roles-section > h4 {
+  margin-bottom: 0.75rem;
+  font-weight: 600;
+  color: #1e293b;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Toast — top-right notification
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.rp-toast-container {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.rp-toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 260px;
+  max-width: 380px;
+  padding: 0.75rem 1.1rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.13);
+  animation: rp-toast-in 0.28s ease;
+  pointer-events: auto;
+}
+
+.rp-toast--success {
+  background: #ecfdf5;
+  color: #065f46;
+  border-left: 4px solid #10b981;
+}
+
+.rp-toast--error {
+  background: #fef2f2;
+  color: #991b1b;
+  border-left: 4px solid #ef4444;
+}
+
+.rp-toast-icon {
+  font-size: 1.1rem;
+  flex-shrink: 0;
+}
+
+.rp-toast-msg {
+  line-height: 1.4;
+}
+
+@keyframes rp-toast-in {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0);    }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Confirmation Dialog — centered popup
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.rp-confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.rp-confirm-box {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 2rem 2.25rem;
+  max-width: 420px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+  animation: rp-confirm-in 0.22s ease;
+}
+
+@keyframes rp-confirm-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1);    }
+}
+
+.rp-confirm-icon {
+  font-size: 2.5rem;
+  margin-bottom: 0.75rem;
+}
+
+.rp-confirm-title {
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 0.5rem;
+}
+
+.rp-confirm-msg {
+  font-size: 0.9rem;
+  color: #64748b;
+  margin-bottom: 1.5rem;
+  line-height: 1.55;
+}
+
+.rp-confirm-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.rp-confirm-btn {
+  padding: 0.55rem 1.4rem;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.rp-confirm-btn:hover { opacity: 0.85; }
+
+.rp-confirm-btn--cancel {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.rp-confirm-btn--ok { color: #ffffff; }
+
+.rp-confirm-btn--danger  { background: #ef4444; }
+.rp-confirm-btn--warning { background: #f97316; }
+.rp-confirm-btn--success { background: #10b981; }
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Server-side pagination — Roles
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.roles-loading {
+  padding: 2.5rem 1rem;
+  text-align: center;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.roles-section .table {
+  margin-bottom: 0;
+}
+
+.roles-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid #e5e7eb;
+  border-top: none;
+  border-radius: 0 0 10px 10px;
+  background: #fff;
+  margin-bottom: 2rem;
+}
+
+.roles-pagination-summary {
+  font-size: 0.82rem;
+  color: #6b7280;
+}
+
+.roles-pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.roles-page-btn {
+  padding: 0.45rem 0.8rem;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  background: #fff;
+  color: #374151;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.roles-page-btn:hover:not(:disabled) {
+  background: #eff6ff;
+  border-color: #3b82f6;
+  color: #2563eb;
+}
+
+.roles-page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.roles-page-indicator {
+  min-width: 92px;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+@media screen and (max-width: 720px) {
+  .roles-pagination {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+
+  .roles-pagination-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* Role-duplication dialogs can contain existing-role details on separate lines. */
+.rp-confirm-msg {
+  white-space: pre-line;
+}
+
+/* Acknowledgement dialogs intentionally show only the centered OK button. */
+.rp-confirm-actions:has(.rp-confirm-btn:only-child) {
+  justify-content: center;
+}
+

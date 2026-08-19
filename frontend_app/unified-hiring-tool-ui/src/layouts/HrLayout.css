@@ -1,0 +1,31 @@
+/* ── Full-width page wrapper (replaces Bootstrap .container) ── */
+.full-screen-wrapper,
+.page-wrapper {
+  width: 100%;
+  padding: 2rem 2.5rem;
+  box-sizing: border-box;
+}
+
+/* ── AddCandidate page — remove max-width constraint ── */
+.add-candidate-container {
+  width: 100%;
+  max-width: 100% !important;
+  padding: 2rem 2.5rem;
+  box-sizing: border-box;
+}
+
+/* ── Full-width page wrapper (replaces Bootstrap .container) ── */
+.full-screen-wrapper,
+.page-wrapper {
+  width: 100%;
+  padding: 2rem 2.5rem;
+  box-sizing: border-box;
+}
+
+/* ── AddCandidate page ── */
+.add-candidate-container {
+  width: 100%;
+  max-width: 100% !important;
+  padding: 2rem 2.5rem;
+  box-sizing: border-box;
+}

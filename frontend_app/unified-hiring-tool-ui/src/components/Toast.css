@@ -1,0 +1,136 @@
+/* Shared temporary notifications for both HR and Interviewer portals.
+   Keep this as the single notification style for future features. */
+
+.app-toast-container {
+  position: fixed;
+
+  /* Current HR and Interviewer navbars are ~40-60px tall depending on viewport.
+     72px keeps the notification safely below both instead of covering nav links
+     or the Logout button. */
+  top: 72px;
+  right: 18px;
+
+  z-index: 900;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 10px;
+
+  width: min(420px, calc(100vw - 36px));
+  pointer-events: none;
+}
+
+.app-toast {
+  display: grid;
+  grid-template-columns: 26px 22px minmax(0, 1fr);
+  align-items: center;
+  column-gap: 8px;
+
+  min-width: 280px;
+  max-width: 420px;
+  width: fit-content;
+
+  padding: 0.7rem 1rem 0.7rem 0.65rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.4;
+
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.13);
+  animation: app-toast-in 0.24s ease;
+  pointer-events: auto;
+}
+
+.app-toast--success {
+  background: #ecfdf5;
+  color: #065f46;
+  border-left: 4px solid #10b981;
+}
+
+.app-toast--error {
+  background: #fef2f2;
+  color: #991b1b;
+  border-left: 4px solid #ef4444;
+}
+
+.app-toast-dismiss {
+  width: 26px;
+  height: 26px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: currentColor;
+
+  font: inherit;
+  font-size: 1rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+  opacity: 0.7;
+}
+
+.app-toast-dismiss:hover {
+  opacity: 1;
+  background: rgba(15, 23, 42, 0.08);
+}
+
+.app-toast-dismiss:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 1px;
+}
+
+.app-toast-status-icon {
+  width: 22px;
+  height: 22px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 999px;
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+.app-toast--success .app-toast-status-icon {
+  background: #d1fae5;
+}
+
+.app-toast--error .app-toast-status-icon {
+  background: #fee2e2;
+}
+
+.app-toast-message {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+@keyframes app-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(-8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 900px) {
+  .app-toast-container {
+    top: 60px;
+    left: 10px;
+    right: 10px;
+    width: auto;
+    align-items: stretch;
+  }
+
+  .app-toast {
+    min-width: 0;
+    max-width: none;
+    width: 100%;
+    box-sizing: border-box;
+  }
+}

@@ -1,0 +1,1378 @@
+/* src/pages/hr/ScheduleInterview.css */
+
+.schedule-page {
+  padding: 2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+  font-family: 'Segoe UI', sans-serif;
+}
+
+.schedule-header h2 {
+  font-size: 1.7rem;
+  font-weight: 700;
+  margin-bottom: 0.2rem;
+  color: #1a1a2e;
+}
+
+.schedule-sub {
+  color: #888;
+  font-size: 0.9rem;
+  margin-bottom: 1.5rem;
+}
+
+/* ── Filter bar ─────────────────────────────────────────────────────────── */
+.filter-bar {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.filter-bar label {
+  font-weight: 600;
+  color: #444;
+  white-space: nowrap;
+}
+
+.role-select {
+  padding: 0.45rem 0.8rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  min-width: 260px;
+  background: #fff;
+  cursor: pointer;
+}
+
+/* ── Section card ───────────────────────────────────────────────────────── */
+.section-card {
+  background: #fff;
+  border-radius: 14px;
+  border: 1px solid #e8e8f0;
+  padding: 1.5rem;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.05);
+}
+
+.section-header {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  margin-bottom: 1.2rem;
+}
+
+.section-icon {
+  font-size: 1.2rem;
+}
+
+.section-header h3 {
+  font-size: 1.1rem;
+  font-weight: 700;
+  margin: 0;
+  color: #1a1a2e;
+}
+
+.count-badge {
+  background: #f0f0ff;
+  color: #5c5cff;
+  border-radius: 20px;
+  padding: 0.15rem 0.65rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.empty-msg {
+  color: #aaa;
+  font-size: 0.9rem;
+  padding: 1rem 0;
+}
+
+/* ── Table ──────────────────────────────────────────────────────────────── */
+.schedule-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.schedule-table th {
+  background: #f7f7fb;
+  color: #555;
+  font-weight: 600;
+  padding: 0.75rem 1rem;
+  text-align: left;
+  border-bottom: 2px solid #eee;
+}
+
+.schedule-table td {
+  padding: 0.75rem 1rem;
+  border-bottom: 1px solid #f0f0f0;
+  vertical-align: middle;
+  color: #333;
+}
+
+.schedule-table tr:last-child td {
+  border-bottom: none;
+}
+
+.schedule-table tr:hover td {
+  background: #fafafe;
+}
+
+.resume-link {
+  color: #0055ff;
+  text-decoration: none;
+  font-weight: 500;
+}
+
+.resume-link:hover {
+  text-decoration: underline;
+}
+
+.meeting-link {
+  color: #00b894;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.meeting-link:hover {
+  text-decoration: underline;
+}
+
+/* ── Buttons ────────────────────────────────────────────────────────────── */
+.btn-schedule {
+  background: #0055ff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.4rem 0.9rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-schedule:hover {
+  background: #0040cc;
+}
+
+.btn-unschedule {
+  background: #fff0f0;
+  color: #dc3545;
+  border: 1px solid #f5c6cb;
+  border-radius: 8px;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-unschedule:hover {
+  background: #fde8ea;
+}
+
+.btn-edit {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-edit:hover {
+  background: #dbeafe;
+}
+
+/* ── Modal backdrop ─────────────────────────────────────────────────────── */
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 1000;
+}
+
+.modal-box {
+  background: #fff;
+  border-radius: 16px;
+  width: 100%;
+  max-width: 480px;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.2);
+  overflow: hidden;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  padding: 1.4rem 1.5rem 1rem;
+  border-bottom: 1px solid #f0f0f0;
+}
+
+.modal-header h3 {
+  margin: 0 0 0.2rem;
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1a1a2e;
+}
+
+.modal-sub {
+  font-size: 0.85rem;
+  color: #888;
+  margin: 0;
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 1.1rem;
+  color: #aaa;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+}
+
+.modal-close:hover {
+  color: #dc3545;
+}
+
+.modal-body {
+  padding: 1.2rem 1.5rem;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.field-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+}
+
+.field-group label {
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #444;
+}
+
+.field-group input {
+  padding: 0.5rem 0.8rem;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.9rem;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.field-group input:focus {
+  border-color: #0055ff;
+  box-shadow: 0 0 0 3px rgba(0,85,255,0.1);
+}
+
+.field-hint {
+  font-size: 0.76rem;
+  color: #aaa;
+}
+
+/* ── Status banner ──────────────────────────────────────────────────────── */
+.status-banner {
+  padding: 0.6rem 1rem;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.status-banner.success { background: #d4edda; color: #155724; }
+.status-banner.error   { background: #f8d7da; color: #721c24; }
+.status-banner.info    { background: #d1ecf1; color: #0c5460; }
+
+/* ── Modal footer ───────────────────────────────────────────────────────── */
+.modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.75rem;
+  padding: 1rem 1.5rem 1.4rem;
+  border-top: 1px solid #f0f0f0;
+}
+
+.btn-cancel {
+  background: #f5f5f5;
+  color: #555;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1.2rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.btn-cancel:hover {
+  background: #eee;
+}
+
+.btn-confirm {
+  background: #0055ff;
+  color: #fff;
+  border: none;
+  border-radius: 8px;
+  padding: 0.5rem 1.4rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.btn-confirm:hover:not(:disabled) {
+  background: #0040cc;
+}
+
+.btn-confirm:disabled,
+.btn-cancel:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+/* ── Verdict badges ──────────────────────────────────────────────────────── */
+.verdict-badge {
+  display: inline-block;
+  padding: 0.25rem 0.65rem;
+  border-radius: 20px;
+  font-size: 0.78rem;
+  font-weight: 700;
+}
+.verdict-strong { background: #dbeafe; color: #1d4ed8; }
+.verdict-hire   { background: #dcfce7; color: #15803d; }
+.verdict-weak   { background: #fef9c3; color: #a16207; }
+.verdict-no     { background: #fee2e2; color: #b91c1c; }
+
+/* ── Round pill ──────────────────────────────────────────────────────────── */
+.round-pill {
+  display: inline-block;
+  background: #e0e7ff;
+  color: #3730a3;
+  font-weight: 700;
+  padding: 2px 10px;
+  border-radius: 999px;
+  font-size: 0.8rem;
+}
+.no-rounds, .no-score { color: #aaa; font-size: 0.85rem; }
+
+/* ── Select button ───────────────────────────────────────────────────────── */
+.btn-select {
+  border: none;
+  border-radius: 8px;
+  padding: 0.35rem 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+.btn-select-active {
+  background: #dcfce7;
+  color: #15803d;
+  border: 1px solid #86efac;
+}
+.btn-select-active:hover { background: #bbf7d0; }
+.btn-select-disabled {
+  background: #f1f5f9;
+  color: #94a3b8;
+  border: 1px solid #e2e8f0;
+  cursor: not-allowed;
+}
+
+/* ── Selected section & row ──────────────────────────────────────────────── */
+.selected-section { border: 2px solid #86efac; }
+.selected-row td  { background: #f0fdf4 !important; }
+
+/* ── New classes for ScheduleInterview fixes ─────────────────────────────── */
+
+/* FIX 2: Disabled Add Interview button */
+.btn-schedule-disabled {
+  background: #e2e8f0 !important;
+  color: #94a3b8 !important;
+  border-color: #cbd5e1 !important;
+  cursor: not-allowed !important;
+  opacity: 0.7;
+}
+
+/* FIX 3: Wide modal for Select Candidate */
+.modal-box-wide {
+  width: 780px;
+  max-width: 95vw;
+}
+
+/* FIX 3: Per-round table inside Select modal */
+.select-rounds-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  margin-bottom: 1.2rem;
+}
+.select-rounds-table th {
+  background: #f1f5f9;
+  padding: 8px 12px;
+  text-align: left;
+  font-weight: 600;
+  color: #475569;
+  border-bottom: 2px solid #e2e8f0;
+}
+.select-rounds-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: top;
+}
+
+/* FIX 3: Score colours */
+.score-pass { color: #16a34a; }
+.score-fail { color: #dc2626; }
+
+/* FIX 3: Overall summary row at bottom of Select modal */
+.select-summary {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 0.8rem 1rem;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+.select-overall { display: flex; align-items: center; gap: 0.5rem; }
+.select-overall-label { font-size: 0.9rem; color: #64748b; }
+.select-overall-score { font-size: 1.3rem; }
+
+/* FIX 3: Select confirm button — distinct green */
+.btn-select-confirm {
+  background: #16a34a !important;
+  border-color: #16a34a !important;
+}
+.btn-select-confirm:hover {
+  background: #15803d !important;
+}
+
+/* ── New classes for ScheduleInterview fixes ─────────────────────────────── */
+
+/* FIX 2: Disabled Add Interview button */
+.btn-schedule-disabled {
+  background: #e2e8f0 !important;
+  color: #94a3b8 !important;
+  border-color: #cbd5e1 !important;
+  cursor: not-allowed !important;
+  opacity: 0.7;
+}
+
+/* FIX 3: Wide modal for Select Candidate */
+.modal-box-wide {
+  width: 780px;
+  max-width: 95vw;
+}
+
+/* FIX 3: Per-round table inside Select modal */
+.select-rounds-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+  margin-bottom: 1.2rem;
+}
+.select-rounds-table th {
+  background: #f1f5f9;
+  padding: 8px 12px;
+  text-align: left;
+  font-weight: 600;
+  color: #475569;
+  border-bottom: 2px solid #e2e8f0;
+}
+.select-rounds-table td {
+  padding: 8px 12px;
+  border-bottom: 1px solid #f1f5f9;
+  vertical-align: top;
+}
+
+/* FIX 3: Score colours */
+.score-pass { color: #16a34a; }
+.score-fail { color: #dc2626; }
+
+/* FIX 3: Overall summary row at bottom of Select modal */
+.select-summary {
+  display: flex;
+  align-items: center;
+  gap: 1.2rem;
+  padding: 0.8rem 1rem;
+  background: #f8fafc;
+  border-radius: 8px;
+  border: 1px solid #e2e8f0;
+}
+.select-overall { display: flex; align-items: center; gap: 0.5rem; }
+.select-overall-label { font-size: 0.9rem; color: #64748b; }
+.select-overall-score { font-size: 1.3rem; }
+
+/* FIX 3: Select confirm button — distinct green */
+.btn-select-confirm {
+  background: #16a34a !important;
+  border-color: #16a34a !important;
+}
+.btn-select-confirm:hover {
+  background: #15803d !important;
+}
+
+/* ── Clickable round pill ─────────────────────────────────────────────────── */
+.round-pill-clickable {
+  cursor: pointer;
+  text-decoration: underline dotted;
+  transition: background 0.15s, transform 0.1s;
+}
+.round-pill-clickable:hover {
+  background: #3b82f6;
+  color: #fff;
+  transform: scale(1.05);
+}
+
+
+/* ── ATS score badge — add these to ScheduleInterview.css ── */
+.ats-badge {
+  display: inline-block;
+  padding: 2px 8px;
+  border-radius: 12px;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+}
+.ats-high { background: #d1fae5; color: #065f46; }   /* green  — ≥60% */
+.ats-mid  { background: #fef3c7; color: #92400e; }   /* yellow — 30–59% */
+.ats-low  { background: #fee2e2; color: #991b1b; }   /* red    — <30%  */
+.ats-na   { background: #f3f4f6; color: #9ca3af; }   /* grey   — no score */
+
+/* ─────────────────────────────────────────────────────────────────────────
+   Schedule page tab strip
+   Append this block to the END of your existing ScheduleInterview.css.
+   Doesn't touch any existing rules — purely additive.
+   ───────────────────────────────────────────────────────────────────────── */
+
+.schedule-tabs {
+  display: flex;
+  gap: 4px;
+  margin: 1rem 0 1.25rem;
+  border-bottom: 2px solid #e2e8f0;
+  flex-wrap: wrap;
+}
+
+.schedule-tab {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  background: transparent;
+  border: none;
+  border-bottom: 3px solid transparent;
+  cursor: pointer;
+  font-size: 0.95rem;
+  font-weight: 500;
+  color: #64748b;
+  transition: all 0.2s ease;
+  margin-bottom: -2px; /* overlap the container's bottom border */
+  font-family: inherit;
+}
+
+.schedule-tab:hover {
+  color: #3b82f6;
+  background: rgba(59, 130, 246, 0.05);
+}
+
+.schedule-tab.active {
+  color: #3b82f6;
+  border-bottom-color: #3b82f6;
+  font-weight: 600;
+}
+
+.schedule-tab-icon {
+  font-size: 1rem;
+}
+
+.schedule-tab-label {
+  /* keeps the label flush with icon and count */
+}
+
+.schedule-tab-count {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 11px;
+  background: #e2e8f0;
+  color: #475569;
+  font-size: 0.78rem;
+  font-weight: 600;
+}
+
+.schedule-tab.active .schedule-tab-count {
+  background: #3b82f6;
+  color: #fff;
+}
+
+/* Special-case the Rejected tab so its count badge feels appropriately weighty
+   when there are rejected candidates (red instead of grey/blue). */
+.schedule-tab-count.count-danger {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.schedule-tab.active .schedule-tab-count.count-danger {
+  background: #dc2626;
+  color: #fff;
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Toast — top-right notification
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.si-toast-container {
+  position: fixed;
+  top: 1.25rem;
+  right: 1.25rem;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  pointer-events: none;
+}
+
+.si-toast {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 260px;
+  max-width: 400px;
+  padding: 0.75rem 1.1rem;
+  border-radius: 10px;
+  font-size: 0.92rem;
+  font-weight: 500;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.13);
+  animation: si-toast-in 0.28s ease;
+  pointer-events: auto;
+}
+
+.si-toast--success {
+  background: #ecfdf5;
+  color: #065f46;
+  border-left: 4px solid #10b981;
+}
+
+.si-toast--error {
+  background: #fef2f2;
+  color: #991b1b;
+  border-left: 4px solid #ef4444;
+}
+
+.si-toast-icon { font-size: 1.1rem; flex-shrink: 0; }
+.si-toast-msg  { line-height: 1.4; }
+
+@keyframes si-toast-in {
+  from { opacity: 0; transform: translateX(40px); }
+  to   { opacity: 1; transform: translateX(0);    }
+}
+
+/* ─────────────────────────────────────────────────────────────────────────────
+   Confirmation Dialog — centered popup
+   ───────────────────────────────────────────────────────────────────────────── */
+
+.si-confirm-overlay {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  z-index: 9998;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.si-confirm-box {
+  background: #ffffff;
+  border-radius: 16px;
+  padding: 2rem 2.25rem;
+  max-width: 420px;
+  width: 90%;
+  text-align: center;
+  box-shadow: 0 20px 60px rgba(0,0,0,0.18);
+  animation: si-confirm-in 0.22s ease;
+}
+
+@keyframes si-confirm-in {
+  from { opacity: 0; transform: scale(0.92); }
+  to   { opacity: 1; transform: scale(1);    }
+}
+
+.si-confirm-icon  { font-size: 2.5rem; margin-bottom: 0.75rem; }
+
+.si-confirm-title {
+  font-size: 1.1rem;
+  font-weight: 700;
+  color: #1e293b;
+  margin-bottom: 0.5rem;
+}
+
+.si-confirm-msg {
+  font-size: 0.9rem;
+  color: #64748b;
+  margin-bottom: 1.5rem;
+  line-height: 1.55;
+}
+
+.si-confirm-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+.si-confirm-btn {
+  padding: 0.55rem 1.4rem;
+  border-radius: 8px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  border: none;
+  cursor: pointer;
+  transition: opacity 0.15s ease;
+}
+
+.si-confirm-btn:hover { opacity: 0.85; }
+
+.si-confirm-btn--cancel  { background: #f1f5f9; color: #475569; }
+.si-confirm-btn--ok      { color: #ffffff; }
+.si-confirm-btn--danger  { background: #ef4444; }
+.si-confirm-btn--warning { background: #f97316; }
+.si-confirm-btn--success { background: #10b981; }
+
+/* ── Server-side pagination ─────────────────────────────────────────────── */
+.schedule-loading {
+  padding: 2rem 0;
+  text-align: center;
+  color: #64748b;
+  font-size: 0.9rem;
+}
+
+.schedule-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  margin-top: 0.9rem;
+  border-top: 1px solid #eef2f7;
+}
+
+.schedule-pagination-summary {
+  font-size: 0.82rem;
+  color: #6b7280;
+}
+
+.schedule-pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.schedule-page-btn {
+  padding: 0.45rem 0.8rem;
+  border: 1px solid #d1d5db;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #374151;
+  font-size: 0.82rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+
+.schedule-page-btn:hover:not(:disabled) {
+  background: #eff6ff;
+  border-color: #3b82f6;
+  color: #2563eb;
+}
+
+.schedule-page-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.schedule-page-indicator {
+  min-width: 92px;
+  text-align: center;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: #4b5563;
+}
+
+@media (max-width: 720px) {
+  .schedule-pagination {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  .schedule-pagination-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+}
+
+/* ── Scheduled Interviews: date filter ─────────────────────────────────── */
+.schedule-date-filter {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+  width: fit-content;
+  max-width: 100%;
+  margin-bottom: 1rem;
+  padding: 0.6rem 0.7rem;
+  border: 1px solid #e3e9f4;
+  border-radius: 10px;
+  background: #f7f9fc;
+  box-sizing: border-box;
+}
+
+.schedule-date-filter.active {
+  border-color: #93c5fd;
+  background: #eff6ff;
+}
+
+.schedule-date-filter-title {
+  align-self: center;
+  font-size: 0.84rem;
+  font-weight: 700;
+  color: #475569;
+  white-space: nowrap;
+}
+
+.schedule-date-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.2rem;
+}
+
+.schedule-date-field span {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: #64748b;
+  white-space: nowrap;
+}
+
+.schedule-date-field input[type="date"] {
+  height: 34px;
+  padding: 0.25rem 0.5rem;
+  border: 1px solid #d7deea;
+  border-radius: 7px;
+  background: #fff;
+  color: #1f2937;
+  font-family: 'Segoe UI', sans-serif;
+  font-size: 0.82rem;
+  outline: none;
+  box-sizing: border-box;
+}
+
+.schedule-date-field input[type="date"]:focus {
+  border-color: #0055ff;
+  box-shadow: 0 0 0 2px rgba(0, 85, 255, 0.1);
+}
+
+.schedule-date-filter-clear {
+  align-self: center;
+  width: 30px;
+  height: 30px;
+  border: none;
+  border-radius: 7px;
+  background: #fff;
+  color: #64748b;
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+  transition: color 0.15s ease, background 0.15s ease;
+}
+
+.schedule-date-filter-clear:hover {
+  color: #dc2626;
+  background: #fee2e2;
+}
+
+/* ── Scheduled Interviews table readability ────────────────────────────── */
+.schedule-table-scroll {
+  width: 100%;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.schedule-table-scheduled {
+  min-width: 1180px;
+}
+
+.schedule-table-scheduled th,
+.schedule-table-scheduled td {
+  vertical-align: middle;
+}
+
+.schedule-table-scheduled th:nth-child(6),
+.schedule-table-scheduled td:nth-child(6) {
+  min-width: 180px;
+}
+
+.schedule-date-time-col {
+  min-width: 165px;
+  white-space: nowrap;
+  line-height: 1.45;
+}
+
+/* Since the tab already carries the section name, tables now begin directly
+   inside the card instead of repeating a second title above them. */
+.section-card > .schedule-table,
+.section-card > .schedule-table-scroll,
+.section-card > .empty-msg {
+  margin-top: 0;
+}
+
+@media (max-width: 720px) {
+  .schedule-date-filter {
+    width: 100%;
+  }
+
+  .schedule-date-filter-title {
+    width: 100%;
+  }
+}
+
+/* ── Search + Scheduled date-filter toolbar ────────────────────────────── */
+/* Mirrors the Interviewer -> Interview search experience. */
+.schedule-filter-toolbar {
+  display: flex;
+  align-items: flex-end;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.schedule-search-wrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+  max-width: 380px;
+  background: #f7f9fc;
+  border: 1px solid #e3e9f4;
+  border-radius: 10px;
+  padding: 0 0.6rem;
+  transition: border-color .15s ease, box-shadow .15s ease;
+  flex: 1 1 320px;
+}
+
+.schedule-search-wrap:focus-within {
+  border-color: #0055ff;
+  box-shadow: 0 0 0 3px rgba(0,85,255,.12);
+}
+
+.schedule-search-icon {
+  font-size: 0.9rem;
+  opacity: .7;
+}
+
+.schedule-search-input {
+  flex: 1;
+  border: none;
+  outline: none;
+  background: transparent;
+  padding: 0.55rem 0.5rem;
+  font-size: 0.9rem;
+  color: #1f2937;
+  min-width: 0;
+}
+
+.schedule-search-clear {
+  border: none;
+  background: transparent;
+  color: #9aa3b2;
+  cursor: pointer;
+  font-size: 0.8rem;
+  padding: 2px 4px;
+  border-radius: 6px;
+  transition: color .15s ease, background .15s ease;
+}
+
+.schedule-search-clear:hover {
+  color: #ef4444;
+  background: #fef2f2;
+}
+
+/* The toolbar owns spacing when the Scheduled date filter is present. */
+.schedule-filter-toolbar .schedule-date-filter {
+  margin-bottom: 0;
+}
+
+@media (max-width: 780px) {
+  .schedule-search-wrap {
+    max-width: 100%;
+    width: 100%;
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Long-content safety: Schedule -> Select Candidate interview summary
+   Keeps the dialog inside the viewport and scrolls comments internally.
+   Namespaced to .schedule-page to avoid cross-page modal CSS collisions.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.schedule-page .modal-backdrop {
+  padding: 1rem;
+  box-sizing: border-box;
+}
+
+.schedule-page .modal-box {
+  max-height: calc(100vh - 2rem);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+
+.schedule-page .modal-header,
+.schedule-page .modal-footer {
+  flex: 0 0 auto;
+}
+
+.schedule-page .modal-body {
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.schedule-page .modal-box-wide {
+  width: min(780px, calc(100vw - 2rem));
+  max-width: calc(100vw - 2rem);
+}
+
+.select-rounds-table-wrap {
+  width: 100%;
+  min-width: 0;
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.select-rounds-table {
+  min-width: 720px;
+  table-layout: fixed;
+}
+
+.select-rounds-table th:last-child,
+.select-rounds-table td:last-child {
+  width: 30%;
+}
+
+.select-comments-cell {
+  vertical-align: top !important;
+  color: #555;
+  font-size: 0.85rem;
+}
+
+.select-comment-scroll {
+  max-height: 120px;
+  overflow-y: auto;
+  overflow-x: hidden;
+  padding-right: 0.35rem;
+  line-height: 1.45;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.select-comment-scroll::-webkit-scrollbar {
+  width: 7px;
+}
+
+.select-comment-scroll::-webkit-scrollbar-thumb {
+  background: #cbd5e1;
+  border-radius: 999px;
+}
+
+.select-summary {
+  flex-wrap: wrap;
+}
+
+@media (max-width: 640px) {
+  .schedule-page .modal-backdrop {
+    align-items: stretch;
+    padding: 0.75rem;
+  }
+
+  .schedule-page .modal-box,
+  .schedule-page .modal-box-wide {
+    width: 100%;
+    max-width: 100%;
+    max-height: calc(100vh - 1.5rem);
+  }
+}
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Schedule Round -> optional Gmail interview invitation
+   Viewport-safe by design: fixed header/footer, internally scrolling body.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.schedule-create-footer {
+  flex-wrap: wrap;
+}
+
+.btn-send-schedule-email {
+  background: #ffffff;
+  color: #0f2850;
+  border: 1.5px solid #0f2850;
+  border-radius: 8px;
+  padding: 0.5rem 1.1rem;
+  font-size: 0.88rem;
+  font-weight: 650;
+  font-family: inherit;
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease;
+}
+
+.btn-send-schedule-email:hover:not(:disabled) {
+  background: #eef2fa;
+}
+
+.btn-send-schedule-email:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.si-email-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 10020;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1rem;
+  background: rgba(15, 23, 42, 0.68);
+  backdrop-filter: blur(4px);
+  box-sizing: border-box;
+}
+
+.si-email-dialog {
+  width: min(640px, calc(100vw - 2rem));
+  max-height: calc(100vh - 2rem);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: #ffffff;
+  border-radius: 16px;
+  box-shadow: 0 28px 80px rgba(15, 23, 42, 0.3);
+  box-sizing: border-box;
+}
+
+.si-email-header {
+  flex: 0 0 auto;
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1.2rem 1.4rem;
+  border-bottom: 1px solid #e2e8f0;
+  background: #f8fafc;
+}
+
+.si-email-tag {
+  display: inline-block;
+  margin-bottom: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: 999px;
+  background: #e8f0fe;
+  color: #0f2850;
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+.si-email-header h3 {
+  margin: 0;
+  color: #0f172a;
+  font-size: 1.15rem;
+  font-weight: 800;
+}
+
+.si-email-header p {
+  margin: 0.3rem 0 0;
+  color: #64748b;
+  font-size: 0.83rem;
+  line-height: 1.45;
+}
+
+.si-email-close {
+  flex: 0 0 auto;
+  width: 34px;
+  height: 34px;
+  border: none;
+  border-radius: 50%;
+  background: #eef2f7;
+  color: #64748b;
+  font-size: 0.92rem;
+  cursor: pointer;
+}
+
+.si-email-close:hover {
+  background: #fee2e2;
+  color: #dc2626;
+}
+
+.si-email-body {
+  flex: 1 1 auto;
+  min-height: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.25rem 1.4rem;
+}
+
+.si-email-field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.35rem;
+  min-width: 0;
+}
+
+.si-email-field label {
+  color: #334155;
+  font-size: 0.8rem;
+  font-weight: 700;
+}
+
+.si-email-field input,
+.si-email-field textarea {
+  width: 100%;
+  box-sizing: border-box;
+  border: 1.5px solid #dbe3ee;
+  border-radius: 9px;
+  background: #ffffff;
+  color: #1e293b;
+  font: inherit;
+  font-size: 0.9rem;
+  outline: none;
+}
+
+.si-email-field input {
+  min-height: 42px;
+  padding: 0.55rem 0.75rem;
+}
+
+.si-email-field textarea {
+  min-height: 210px;
+  max-height: 320px;
+  padding: 0.75rem;
+  line-height: 1.55;
+  resize: vertical;
+  overflow-y: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+}
+
+.si-email-field input:focus,
+.si-email-field textarea:focus {
+  border-color: #0f2850;
+  box-shadow: 0 0 0 3px rgba(15, 40, 80, 0.1);
+}
+
+.si-email-error {
+  color: #dc2626;
+  font-size: 0.76rem;
+  font-weight: 600;
+}
+
+.si-email-general-error {
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #fecaca;
+  border-radius: 8px;
+  background: #fef2f2;
+  color: #991b1b;
+  font-size: 0.82rem;
+  line-height: 1.45;
+  overflow-wrap: anywhere;
+}
+
+.si-email-note {
+  padding: 0.7rem 0.85rem;
+  border: 1px solid #bfdbfe;
+  border-radius: 8px;
+  background: #eff6ff;
+  color: #475569;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.si-email-footer {
+  flex: 0 0 auto;
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.7rem;
+  padding: 0.95rem 1.4rem 1.1rem;
+  border-top: 1px solid #e2e8f0;
+  background: #ffffff;
+}
+
+.si-email-btn {
+  border: none;
+  border-radius: 9px;
+  padding: 0.55rem 1.1rem;
+  font-family: inherit;
+  font-size: 0.86rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.si-email-btn--cancel {
+  background: #f1f5f9;
+  color: #475569;
+}
+
+.si-email-btn--cancel:hover {
+  background: #e2e8f0;
+}
+
+.si-email-btn--send {
+  background: #0f2850;
+  color: #ffffff;
+}
+
+.si-email-btn--send:hover {
+  background: #1a3d73;
+}
+
+@media (max-width: 640px) {
+  .si-email-overlay {
+    padding: 0.6rem;
+    align-items: stretch;
+  }
+
+  .si-email-dialog {
+    width: 100%;
+    max-height: calc(100vh - 1.2rem);
+    border-radius: 12px;
+  }
+
+  .si-email-header,
+  .si-email-body,
+  .si-email-footer {
+    padding-left: 1rem;
+    padding-right: 1rem;
+  }
+
+  .si-email-footer {
+    flex-direction: column-reverse;
+  }
+
+  .si-email-btn {
+    width: 100%;
+  }
+}
+
